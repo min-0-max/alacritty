@@ -62,6 +62,9 @@ impl<T: Default> Row<T> {
             return;
         }
 
+        // Every row of the history grows when the terminal widens, so the row reserves exactly the
+        // new columns instead of the doubled capacity of an amortized growth.
+        self.inner.reserve_exact(columns - self.inner.len());
         self.inner.resize_with(columns, T::default);
     }
 
@@ -289,5 +292,22 @@ impl<T> IndexMut<RangeToInclusive<Column>> for Row<T> {
     fn index_mut(&mut self, index: RangeToInclusive<Column>) -> &mut [T] {
         self.occ = max(self.occ, *index.end + 1);
         &mut self.inner[..=(index.end.0)]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Row;
+    use crate::term::cell::Cell;
+
+    /// A row that grows by one column holds that many cells, not the doubled capacity of an
+    /// amortized growth: every row of the history grows when the terminal widens, so a doubled
+    /// capacity would double the memory of the whole history.
+    #[test]
+    fn grow_allocates_exactly_the_new_columns() {
+        let mut row = Row::<Cell>::new(120);
+        row.grow(121);
+        assert_eq!(row.len(), 121);
+        assert_eq!(row.inner.capacity(), 121);
     }
 }

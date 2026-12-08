@@ -21,6 +21,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **`Term::swap_alt` requires `T: EventListener`**
 
+### Fixed
+
+- A row that grows when the terminal widens allocates exactly its new columns instead of
+  doubling its capacity
+
 ## 0.26.0
 
 ### Added
