@@ -8,11 +8,14 @@ sections should follow the order `Added`, `Changed`, `Deprecated`, `Fixed` and
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## 0.26.0
+## 0.26.0-soksak
 
 ### Fixed
 
-- A row that grows when the terminal widens allocates exactly its new columns instead of doubling its capacity
+- A row that grows when the terminal widens allocates exactly its new columns instead of
+  doubling its capacity
+
+## 0.26.0
 
 ### Added
 
