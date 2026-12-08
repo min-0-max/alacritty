@@ -62,6 +62,9 @@ impl<T: Default> Row<T> {
             return;
         }
 
+        // Every row of the history grows when the terminal widens, so the row reserves exactly the
+        // new columns instead of the doubled capacity of an amortized growth.
+        self.inner.reserve_exact(columns - self.inner.len());
         self.inner.resize_with(columns, T::default);
     }
 
